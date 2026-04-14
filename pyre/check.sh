@@ -1,8 +1,49 @@
 #!/bin/bash
 # pyre pre-merge check: correctness + regression guard + comparison
 # Usage: ./pyre/check.sh [--backend dynasm|cranelift] [path/to/pyre]
+#
+# Required tools:
+#   cargo/rustc — install: https://rustup.rs
+#   python3     — macOS: brew install python@3.12  | Linux: apt-get install python3
+#   pypy3       — macOS: brew install pypy3.10     | Linux: apt-get install pypy3
+#                 (optional: pypy timing columns omitted if absent)
+#   timeout     — macOS: brew install coreutils    | Linux: built-in coreutils
+#   /usr/bin/time -p — macOS: built-in (BSD)      | Linux: apt-get install time
 
 set -euo pipefail
+
+# ── macOS compatibility: alias gtimeout → timeout if only gtimeout present ──
+if ! command -v timeout >/dev/null 2>&1; then
+    if command -v gtimeout >/dev/null 2>&1; then
+        timeout() { gtimeout "$@"; }
+    else
+        echo "ERROR: 'timeout' not found." >&2
+        echo "  macOS: brew install coreutils" >&2
+        echo "  Linux: apt-get install coreutils" >&2
+        exit 1
+    fi
+fi
+
+# ── Verify mandatory tools ──
+for tool in cargo python3 awk; do
+    if ! command -v "$tool" >/dev/null 2>&1; then
+        echo "ERROR: required tool '$tool' not found in PATH." >&2
+        case "$tool" in
+            cargo)   echo "  Install: curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh" >&2 ;;
+            python3) echo "  macOS: brew install python@3.12  |  Linux: apt-get install python3" >&2 ;;
+            awk)     echo "  macOS: part of system  |  Linux: apt-get install gawk" >&2 ;;
+        esac
+        exit 1
+    fi
+done
+
+# ── Optional: pypy3 (silently skip pypy timing if absent) ──
+HAVE_PYPY3=1
+if ! command -v pypy3 >/dev/null 2>&1; then
+    HAVE_PYPY3=0
+    echo "NOTE: 'pypy3' not found; pypy timing columns will show '-'." >&2
+    echo "  macOS: brew install pypy3.10  |  Linux: apt-get install pypy3" >&2
+fi
 
 BACKEND=""
 while [[ $# -gt 0 ]]; do
@@ -56,8 +97,18 @@ dim()   { printf "\033[2m%s\033[0m" "$1"; }
 bold()  { printf "\033[1m%s\033[0m" "$1"; }
 
 # Measure user CPU time (not wall clock) via /usr/bin/time -p
+# Handles both GNU time ("user  N.NN\n") and BSD time ("N.NNreal N.NNuser N.NNsys")
 time_user() {
-    { /usr/bin/time -p "$@" >/dev/null; } 2>&1 | awk '/^user/{printf "%.2f\n", $2}'
+    local out
+    out=$({ /usr/bin/time -p "$@" >/dev/null; } 2>&1)
+    # GNU format: line starting with "user"
+    if echo "$out" | grep -q '^user'; then
+        echo "$out" | awk '/^user/{printf "%.2f\n", $2}'
+    else
+        # BSD format: "N.NNreal N.NNuser N.NNsys" on one line
+        echo "$out" | sed -E 's/.*[[:space:]]([0-9]+\.[0-9]+)user.*/\1/' | \
+            awk '{printf "%.2f\n", $1}'
+    fi
 }
 
 # run_bench NAME SCRIPT TIMEOUT [MAX_SEC] [beat_cpython_margin] [beat_pypy_margin]
@@ -77,7 +128,11 @@ run_bench() {
     # Measure cpython/pypy user CPU time
     local t_cpython t_pypy
     t_cpython=$(time_user python3 "$script")
-    t_pypy=$(time_user pypy3 "$script")
+    if [ "$HAVE_PYPY3" = "1" ]; then
+        t_pypy=$(time_user pypy3 "$script")
+    else
+        t_pypy=""
+    fi
 
     # Measure pyre: capture output and user CPU time separately
     local output
@@ -99,7 +154,11 @@ run_bench() {
 
     # Compute pyre/pypy ratio for comparison table
     local ratio
-    ratio=$(python3 -c "print('%.1fx' % ($elapsed / $t_pypy) if float('$t_pypy') > 0 else 'N/A')" 2>/dev/null || echo "N/A")
+    if [ -n "$t_pypy" ] && [ -n "$elapsed" ]; then
+        ratio=$(python3 -c "print('%.1fx' % ($elapsed / $t_pypy) if float('$t_pypy') > 0 else 'N/A')" 2>/dev/null || echo "N/A")
+    else
+        ratio="N/A"
+    fi
 
     if [ "$output" != "$cpython_output" ]; then
         RESULTS+=("$(red "FAIL") $name  wrong output")
@@ -136,7 +195,7 @@ run_bench() {
         fi
     fi
 
-    if [ -n "$beat_pypy" ]; then
+    if [ -n "$beat_pypy" ] && [ -n "$t_pypy" ]; then
         local slower margin="$beat_pypy"
         slower=$(python3 -c "print('yes' if $elapsed > $t_pypy * $margin else 'no')")
         if [ "$slower" = "yes" ]; then
@@ -162,7 +221,7 @@ echo ""
 # Warm up: cold run to prime disk/CPU caches (results discarded)
 printf "  %-20s" "(warmup)"
 python3 "$BENCH/int_loop.py" >/dev/null 2>&1 || true
-pypy3 "$BENCH/int_loop.py" >/dev/null 2>&1 || true
+[ "$HAVE_PYPY3" = "1" ] && pypy3 "$BENCH/int_loop.py" >/dev/null 2>&1 || true
 "$PYRE" "$BENCH/int_loop.py" >/dev/null 2>&1 || true
 printf "$(dim done)\n"
 
