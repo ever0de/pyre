@@ -1,0 +1,36 @@
+pyre/check.sh
+  8468456636760eb2 131-135,157-161,198,224
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.2.8",
+  "base_commit_sha": "e8183bc69761feb856160976a99e8328adf6cad2",
+  "prompts": {
+    "8468456636760eb2": {
+      "agent_id": {
+        "tool": "github-copilot",
+        "id": "a49c353f-8e4b-446c-b390-a32ce67ae4a2",
+        "model": "copilot/claude-sonnet-4.6"
+      },
+      "human_author": "Jiseok CHOI",
+      "messages": [],
+      "total_additions": 12,
+      "total_deletions": 4,
+      "accepted_lines": 12,
+      "overriden_lines": 0
+    },
+    "99c6f01d7d6c62fb": {
+      "agent_id": {
+        "tool": "github-copilot",
+        "id": "abc48018-79ab-4c1a-9e88-b8a580279634",
+        "model": "copilot/claude-sonnet-4.6"
+      },
+      "human_author": "Jiseok CHOI",
+      "messages": [],
+      "total_additions": 0,
+      "total_deletions": 0,
+      "accepted_lines": 39,
+      "overriden_lines": 0
+    }
+  }
+}
