@@ -1,0 +1,37 @@
+pyre/pyre-interpreter/src/typedef.rs
+  99c6f01d7d6c62fb 2661
+pyre/pyre-object/src/strobject.rs
+  99c6f01d7d6c62fb 40
+pyre/pyre-object/src/listobject.rs
+  99c6f01d7d6c62fb 37-38,336,396,415,473,521
+pyre/pyre-object/src/noneobject.rs
+  99c6f01d7d6c62fb 43-60
+pyre/pyre-interpreter/src/baseobjspace.rs
+  99c6f01d7d6c62fb 215-223,232-235,405,419,428,437,2397,5741
+pyre/pyre-interpreter/src/module/operator/moduledef.rs
+  99c6f01d7d6c62fb 181-186
+pyre/pyre-interpreter/src/builtins.rs
+  99c6f01d7d6c62fb 122,339-340,390-391,395,454-455,459,464,469,497-500,504,516-517,521,526-530,535-539,544,752,754-780,783,1259-1262,2833-2848,2860,2862
+pyre/pyre-object/src/pyobject.rs
+  99c6f01d7d6c62fb 123,270,307,354-357
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.2.8",
+  "base_commit_sha": "19dc25de28850bf16ab5998b8481e0fab87d82c4",
+  "prompts": {
+    "99c6f01d7d6c62fb": {
+      "agent_id": {
+        "tool": "github-copilot",
+        "id": "abc48018-79ab-4c1a-9e88-b8a580279634",
+        "model": "copilot/claude-sonnet-4.6"
+      },
+      "human_author": "Jiseok CHOI",
+      "messages": [],
+      "total_additions": 644,
+      "total_deletions": 490,
+      "accepted_lines": 255,
+      "overriden_lines": 0
+    }
+  }
+}
