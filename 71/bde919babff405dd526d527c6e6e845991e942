@@ -1,0 +1,23 @@
+pyre/check.sh
+  99c6f01d7d6c62fb 179-180
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.2.8",
+  "base_commit_sha": "71bde919babff405dd526d527c6e6e845991e942",
+  "prompts": {
+    "99c6f01d7d6c62fb": {
+      "agent_id": {
+        "tool": "github-copilot",
+        "id": "abc48018-79ab-4c1a-9e88-b8a580279634",
+        "model": "copilot/claude-sonnet-4.6"
+      },
+      "human_author": "Jiseok CHOI",
+      "messages": [],
+      "total_additions": 0,
+      "total_deletions": 0,
+      "accepted_lines": 2,
+      "overriden_lines": 0
+    }
+  }
+}
