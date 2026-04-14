@@ -1,0 +1,24 @@
+pyre/pyre-interpreter/src/baseobjspace.rs
+  99c6f01d7d6c62fb 215-223,232-235,405,419,428,437,2397,5730
+  b141185096ef377d 2658,2661
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.2.8",
+  "base_commit_sha": "5062e187169b9abfc5fb6c04fd68f9379940d9d1",
+  "prompts": {
+    "b141185096ef377d": {
+      "agent_id": {
+        "tool": "github-copilot",
+        "id": "66b237ad-c035-43f2-96cd-3b498ed39dbb",
+        "model": "copilot/claude-sonnet-4.6"
+      },
+      "human_author": "Jiseok CHOI",
+      "messages": [],
+      "total_additions": 0,
+      "total_deletions": 0,
+      "accepted_lines": 2,
+      "overriden_lines": 0
+    }
+  }
+}

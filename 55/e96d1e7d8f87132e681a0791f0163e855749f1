@@ -1,0 +1,23 @@
+pyre/pyre-object/src/listobject.rs
+  b141185096ef377d 329,331-338,340-341,345,358-359,361-363,367,377-381,390,396,402,406,408-410,413-426,434,442-447,453-473,477,482-495,498,503-507,515-556,565-582,584-608,805-808,810-818,820,823-833,835-845,847,849-871,875-884,886-896,898,901-915,917-930,933-942,944,947-948
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.2.8",
+  "base_commit_sha": "55e96d1e7d8f87132e681a0791f0163e855749f1",
+  "prompts": {
+    "b141185096ef377d": {
+      "agent_id": {
+        "tool": "github-copilot",
+        "id": "66b237ad-c035-43f2-96cd-3b498ed39dbb",
+        "model": "copilot/claude-sonnet-4.6"
+      },
+      "human_author": "Jiseok CHOI",
+      "messages": [],
+      "total_additions": 29,
+      "total_deletions": 33,
+      "accepted_lines": 16,
+      "overriden_lines": 0
+    }
+  }
+}

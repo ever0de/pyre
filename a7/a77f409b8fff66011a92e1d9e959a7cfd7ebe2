@@ -1,0 +1,31 @@
+pyre/bench/list_reverse.py
+  99c6f01d7d6c62fb 1-22
+pyre/bench/list_pop_append.py
+  99c6f01d7d6c62fb 1-15
+pyre/bench/list_insert.py
+  99c6f01d7d6c62fb 1-15
+pyre/bench/list_setslice.py
+  99c6f01d7d6c62fb 1-14
+pyre/check.sh
+  99c6f01d7d6c62fb 179-186
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.2.8",
+  "base_commit_sha": "a7a77f409b8fff66011a92e1d9e959a7cfd7ebe2",
+  "prompts": {
+    "99c6f01d7d6c62fb": {
+      "agent_id": {
+        "tool": "github-copilot",
+        "id": "abc48018-79ab-4c1a-9e88-b8a580279634",
+        "model": "copilot/claude-sonnet-4.6"
+      },
+      "human_author": "Jiseok CHOI",
+      "messages": [],
+      "total_additions": 20,
+      "total_deletions": 14,
+      "accepted_lines": 72,
+      "overriden_lines": 0
+    }
+  }
+}
