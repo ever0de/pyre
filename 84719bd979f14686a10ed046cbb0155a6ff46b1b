@@ -1,0 +1,36 @@
+pyre/pyre-object/src/listobject.rs
+  8468456636760eb2 63-75,131
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.2.8",
+  "base_commit_sha": "84719bd979f14686a10ed046cbb0155a6ff46b1b",
+  "prompts": {
+    "8468456636760eb2": {
+      "agent_id": {
+        "tool": "github-copilot",
+        "id": "a49c353f-8e4b-446c-b390-a32ce67ae4a2",
+        "model": "copilot/claude-sonnet-4.6"
+      },
+      "human_author": "Jiseok CHOI",
+      "messages": [],
+      "total_additions": 14,
+      "total_deletions": 1,
+      "accepted_lines": 14,
+      "overriden_lines": 0
+    },
+    "99c6f01d7d6c62fb": {
+      "agent_id": {
+        "tool": "github-copilot",
+        "id": "abc48018-79ab-4c1a-9e88-b8a580279634",
+        "model": "copilot/claude-sonnet-4.6"
+      },
+      "human_author": "Jiseok CHOI",
+      "messages": [],
+      "total_additions": 0,
+      "total_deletions": 0,
+      "accepted_lines": 39,
+      "overriden_lines": 0
+    }
+  }
+}
