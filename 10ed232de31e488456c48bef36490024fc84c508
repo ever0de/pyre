@@ -1,0 +1,23 @@
+pyre/pyre-object/src/listobject.rs
+  d87890718a29c009 351
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.2.8",
+  "base_commit_sha": "10ed232de31e488456c48bef36490024fc84c508",
+  "prompts": {
+    "d87890718a29c009": {
+      "agent_id": {
+        "tool": "github-copilot",
+        "id": "a723a9ae-caac-4e7b-aca7-86d48b2d467a",
+        "model": "copilot/claude-sonnet-4.6"
+      },
+      "human_author": "Jiseok CHOI",
+      "messages": [],
+      "total_additions": 0,
+      "total_deletions": 0,
+      "accepted_lines": 25,
+      "overriden_lines": 0
+    }
+  }
+}
