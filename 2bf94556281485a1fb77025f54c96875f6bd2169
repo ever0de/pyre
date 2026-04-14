@@ -1,0 +1,36 @@
+pyre/pyre-object/src/int_array.rs
+  b141185096ef377d 105-156
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.2.8",
+  "base_commit_sha": "2bf94556281485a1fb77025f54c96875f6bd2169",
+  "prompts": {
+    "8e426eab39419eda": {
+      "agent_id": {
+        "tool": "github-copilot",
+        "id": "20cdec14-4f93-43e5-bc4e-280a994b89d8",
+        "model": "copilot/claude-opus-4.6"
+      },
+      "human_author": "Jiseok CHOI",
+      "messages": [],
+      "total_additions": 196,
+      "total_deletions": 0,
+      "accepted_lines": 0,
+      "overriden_lines": 0
+    },
+    "b141185096ef377d": {
+      "agent_id": {
+        "tool": "github-copilot",
+        "id": "66b237ad-c035-43f2-96cd-3b498ed39dbb",
+        "model": "copilot/claude-sonnet-4.6"
+      },
+      "human_author": "Jiseok CHOI",
+      "messages": [],
+      "total_additions": 594,
+      "total_deletions": 288,
+      "accepted_lines": 557,
+      "overriden_lines": 0
+    }
+  }
+}
